@@ -16,7 +16,8 @@ concurrency:
 jobs:
   build:
     runs-on: windows-2022
-    if: github.repository == 'MetaHookSv/MetaHookSv'
+    # Validate fork pull requests and manual runs; keep tag-release calls upstream-only.
+    if: github.repository == 'MetaHookSv/MetaHookSv' || github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
     defaults:
       run:
         shell: pwsh
